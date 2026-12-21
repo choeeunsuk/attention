@@ -52,3 +52,9 @@ def test_summarize_abstract_only_sends_text():
 def test_summarize_refusal_raises():
     with pytest.raises(sm.SummaryError):
         sm.summarize(cand("T"), FullText(None, "a", "초록만", "c"), "1", client=FakeClient(stop="refusal"))
+
+
+def test_summarize_passes_known_concepts():
+    client = FakeClient()
+    sm.summarize(cand("T"), FullText(None, "a", "초록만", "c"), "1", client=client, known_concepts=["생성형 AI", "인지부하"])
+    assert "생성형 AI, 인지부하" in client.beta.messages.calls[0]["messages"][0]["content"][-1]["text"]
