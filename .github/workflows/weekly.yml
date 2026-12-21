@@ -1,0 +1,78 @@
+# 어텐이 매주 논문을 읽는다.
+# 토요일 05:00 KST(금 20:00 UTC)에 돌고, 일요일 05:00 KST에 한 번 더 돈다.
+# 두 번째 실행은 이번 주를 이미 읽었으면(week.yml) 바로 끝난다.
+name: 매주 논문 읽기
+
+on:
+  schedule:
+    - cron: "0 20 * * 5"
+    - cron: "0 20 * * 6"
+  workflow_dispatch:
+    inputs:
+      axes:
+        description: "읽을 축(예: 1,4). 비우면 이번 주 차례대로"
+        required: false
+        default: ""
+      count:
+        description: "읽을 편수"
+        required: false
+        default: "2"
+      force:
+        description: "이번 주를 이미 읽었어도 다시 읽기"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 시험
+        run: pytest -q
+
+      - name: 논문 읽기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KCI_API_KEY: ${{ secrets.KCI_API_KEY }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          IN_AXES: ${{ inputs.axes }}
+          IN_COUNT: ${{ inputs.count }}
+          IN_FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ -n "$IN_AXES" ]; then args+=(--axes "$IN_AXES"); fi
+          if [ -n "$IN_COUNT" ]; then args+=(--count "$IN_COUNT"); fi
+          if [ "$IN_FORCE" = "true" ]; then args+=(--force); fi
+          python -m attention.weekly "${args[@]}"
+
+      - name: 커밋
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "바뀐 것이 없어요."
+            exit 0
+          fi
+          n=$(git diff --cached --name-only --diff-filter=A -- papers | wc -l)
+          week=$(python -c "from attention.weekly import this_week; print(this_week())")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "어텐: ${week} 논문 ${n}편"
+          git push

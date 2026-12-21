@@ -1,0 +1,48 @@
+# 사람이 papers/·notes/·concepts.yml을 손으로 고치면 사이트 데이터를 다시 만든다.
+# docs/**는 트리거에 없으므로 이 작업의 커밋이 이 작업을 다시 부르지 않는다.
+name: 사이트 데이터 다시 만들기
+
+on:
+  push:
+    paths:
+      - "papers/**"
+      - "notes/**"
+      - "concepts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 빌드
+        run: python -m attention.build
+
+      - name: 커밋
+        run: |
+          git add docs/data
+          if git diff --cached --quiet; then
+            echo "바뀐 것이 없어요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "사이트 데이터 다시 만들기"
+          git push
