@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from .secrets import log
+
 SECTION_KEYS = ["연구 목적", "이론적 배경", "방법", "결과", "시사점", "확장"]
 TABLE_HEADING = "결과 표"
 
@@ -64,8 +66,13 @@ def _dump(p: Paper) -> str:
     return "\n".join(parts)
 
 
+def _clean(text: str) -> str:
+    """손으로 고친 파일: BOM과 CRLF를 걷어 낸다."""
+    return text.lstrip("\ufeff").replace("\r\n", "\n")
+
+
 def read_paper(path: Path) -> Paper:
-    text = Path(path).read_text(encoding="utf-8")
+    text = _clean(Path(path).read_text(encoding="utf-8"))
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     if not m:
         raise ValueError(f"머리말이 없는 논문 파일: {path}")
@@ -91,7 +98,8 @@ def read_paper(path: Path) -> Paper:
         else:
             buf.append(line)
     flush()
-    return Paper(**meta, sections=sections, result_table=table)
+    known = {f.name for f in fields(Paper)} - _BODY_FIELDS
+    return Paper(**{k: v for k, v in meta.items() if k in known}, sections=sections, result_table=table)
 
 
 def write_paper(root: Path, p: Paper) -> Path:
@@ -105,4 +113,10 @@ def write_paper(root: Path, p: Paper) -> Path:
 
 def load_all(root: Path) -> list[Paper]:
     d = Path(root) / "papers"
-    return [read_paper(f) for f in sorted(d.glob("*.md"))] if d.exists() else []
+    out = []
+    for f in sorted(d.glob("*.md")) if d.exists() else []:
+        try:
+            out.append(read_paper(f))
+        except Exception as e:   # 깨진 파일 하나 때문에 전체가 멈추지 않게
+            log(f"[논문 파일] {f.name} 건너뜀: {type(e).__name__}: {e}")
+    return out

@@ -63,3 +63,12 @@ def test_short_pdf_without_references_is_full(monkeypatch):
     patch_get(monkeypatch, make_pdf(["One", "Two", "Three"]))
     ft = fetch.get_fulltext(cand("T", pdf="https://x/a.pdf"), "2027-01-09")
     assert ft.read_scope == "원문" and pages(ft.pdf) == 3
+
+
+def test_no_pdf_and_no_abstract_is_rejected():
+    import pytest
+    from attention.fetch import NoTextError
+    c = cand("Bloom 1984", doi="10.3102/0013189X013006004")
+    c.pdf_url, c.abstract = None, ""
+    with pytest.raises(NoTextError):
+        fetch.get_fulltext(c, "2027-01-09")

@@ -116,11 +116,14 @@ def main(argv: list[str] | None = None) -> int:
                 _, missing = check_numbers(s, ft.text)
                 p = _paper(c, ft, s, axis_key, today, missing)
                 write_paper(root, p)
-                new_notes += ensure_notes(root, s.methods, p.id, client=client)
-                update_concepts(root, list(s.concepts))
             except Exception as e:
                 log(f"[{axis_key}] 건너뜀: {type(e).__name__}: {e}")
                 continue
+            try:   # 논문은 이미 썼으므로 노트·개념이 실패해도 그 논문은 이번 주 몫으로 센다
+                new_notes += ensure_notes(root, s.methods, p.id, client=client)
+                update_concepts(root, list(s.concepts))
+            except Exception as e:
+                log(f"[{axis_key}] 노트·개념 갱신 실패(논문은 남김): {type(e).__name__}: {e}")
             existing.append(p)
             done.append(p)
             got += 1

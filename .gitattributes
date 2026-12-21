@@ -1,0 +1,5 @@
+# 손으로 고친 파일도 줄바꿈을 LF로 맞춘다
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.py text eol=lf

@@ -45,4 +45,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "사이트 데이터 다시 만들기"
-          git push
+          # 그사이 다른 커밋이 올라왔으면 위에 얹어 다시 올린다(한 번 더 시도)
+          for i in 1 2; do
+            git pull --rebase && git push && exit 0
+            sleep 15
+          done
+          exit 1

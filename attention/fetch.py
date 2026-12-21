@@ -25,7 +25,16 @@ class FullText:
     checked: str
 
 
+class NoTextError(Exception):
+    """원문도 초록도 없어 읽을 것이 없다."""
+
+
+MIN_ABSTRACT = 100
+
+
 def _abstract_only(c: Candidate, today: str, why: str) -> FullText:
+    if len((c.abstract or "").strip()) < MIN_ABSTRACT:
+        raise NoTextError(f"원문도 초록도 없음: {c.title}")
     label = SOURCE_LABEL.get(c.source, c.source)
     return FullText(None, c.abstract, "초록만", f"{today} {label} 초록만 읽음({why})")
 

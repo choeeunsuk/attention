@@ -70,3 +70,15 @@ def test_weekly_counts_per_axis(monkeypatch, tmp_path):
     setup(monkeypatch, tmp_path, [c(f"X{i}", "1") for i in range(5)] + [c(f"Y{i}", "4") for i in range(5)])
     assert weekly.main(["--axes", "1,4", "--count", "4", "--force"]) == 0
     assert len(load_all(tmp_path)) == 4
+
+
+def test_weekly_note_failure_keeps_paper(monkeypatch, tmp_path):
+    setup(monkeypatch, tmp_path, [c("A1", "1"), c("A2", "1")])
+
+    def boom(root, methods, pid, client=None):
+        raise RuntimeError("529 overloaded")
+    monkeypatch.setattr(weekly, "ensure_notes", boom)
+    assert weekly.main(["--axes", "1", "--count", "1", "--force"]) == 0
+    papers = load_all(tmp_path)
+    week = yaml.safe_load((tmp_path / "week.yml").read_text(encoding="utf-8"))
+    assert [p.title for p in papers] == ["A1"] and week["paper_ids"] == [papers[0].id]

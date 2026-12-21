@@ -46,3 +46,23 @@ def test_paper_id_forms():
 def test_norm_title():
     assert norm_title("ReAct: Synergizing Reasoning and Acting in LMs") == norm_title("react  synergizing reasoning and acting in LMs!")
     assert norm_title("생성형 AI, 교육") == "생성형ai교육"
+
+
+def test_hand_edited_file_with_crlf_bom_and_extra_field(tmp_path):
+    from attention.store import load_all
+    write_paper(tmp_path, sample())
+    f = next((tmp_path / "papers").glob("*.md"))
+    text = f.read_text(encoding="utf-8").replace("---\n", "---\nmemo: 좋음\n", 1)
+    f.write_bytes(b"\xef\xbb\xbf" + text.replace("\n", "\r\n").encode("utf-8"))
+    papers = load_all(tmp_path)
+    assert len(papers) == 1 and papers[0].title == sample().title
+    assert papers[0].sections["결과"] == sample().sections["결과"]
+
+
+def test_load_all_skips_broken_file(tmp_path, capsys):
+    from attention.store import load_all
+    write_paper(tmp_path, sample())
+    (tmp_path / "papers" / "broken.md").write_text("---\ntitle: [깨진\n---\n", encoding="utf-8")
+    (tmp_path / "papers" / "nohead.md").write_text("머리말 없음", encoding="utf-8")
+    assert len(load_all(tmp_path)) == 1
+    assert "broken.md" in capsys.readouterr().out

@@ -5,6 +5,9 @@ const List = (() => {
   const S = { q: "", axes: new Set(), year: "", scope: "", kind: "", sort: "read" };
   let termIndex = [];   // [{re, id}] 노트 이름·별칭
 
+  /* 바깥 링크는 http(s)만 */
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+
   function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
   function buildTerms() {
@@ -143,7 +146,7 @@ const List = (() => {
     const tbl = (p.result_table || []).length ? table(p.result_table, flagged) : null;
     const links = [];
     if (p.doi) links.push(el("a", { href: `https://doi.org/${p.doi}`, target: "_blank", rel: "noopener" }, "원문 보기(DOI)"));
-    else if (p.url) links.push(el("a", { href: p.url, target: "_blank", rel: "noopener" }, "원문 보기"));
+    else if (safeUrl(p.url)) links.push(el("a", { href: safeUrl(p.url), target: "_blank", rel: "noopener" }, "원문 보기"));
     links.push(el("a", { href: "#graph", onclick: () => { document.getElementById("detail").close(); setTimeout(() => Graph.focus(p.id), 50); } }, "연결망에서 보기"));
     fill(document.getElementById("d-body"), 
       el("div", { style: `--c:${ax.color}` },

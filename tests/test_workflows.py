@@ -36,3 +36,9 @@ def test_no_secret_echo():
         for line in text.splitlines():
             if "secrets." in line:
                 assert line.strip().split(":")[0] in {"ANTHROPIC_API_KEY", "KCI_API_KEY", "OPENALEX_API_KEY"}
+
+
+def test_push_rebases_first():
+    for name in ("weekly.yml", "build.yml"):
+        text = (WF / name).read_text(encoding="utf-8")
+        assert "git pull --rebase" in text, name

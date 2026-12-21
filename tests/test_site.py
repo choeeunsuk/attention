@@ -28,3 +28,8 @@ def test_no_external_cdn_except_font():
 def test_css_keeps_korean_words():
     css = (DOCS / "style.css").read_text(encoding="utf-8")
     assert "word-break: keep-all" in css and "overflow-wrap: break-word" in css
+
+
+def test_outside_links_allow_only_http():
+    js = (DOCS / "js" / "list.js").read_text(encoding="utf-8")
+    assert "safeUrl(" in js and "https?:" in js

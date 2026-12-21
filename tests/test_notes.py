@@ -43,3 +43,12 @@ def test_update_concepts_adds_new_only(tmp_path):
     data = yaml.safe_load((tmp_path / "concepts.yml").read_text(encoding="utf-8"))
     assert data == {"생성형 AI": ["ChatGPT"], "인지부하": []}
     assert notes.concept_alias_map(tmp_path)["ChatGPT"] == "생성형 AI"
+
+
+def test_load_notes_skips_broken_note(tmp_path, capsys):
+    from attention.notes import load_notes, write_note
+    write_note(tmp_path, "t-test", "t검정", "한 줄", [], ["p1"], {"쉬운 설명": "설명"})
+    (tmp_path / "notes" / "bad.md").write_text("머리말 없음", encoding="utf-8")
+    notes = load_notes(tmp_path)
+    assert [n["id"] for n in notes] == ["t-test"]
+    assert "bad.md" in capsys.readouterr().out

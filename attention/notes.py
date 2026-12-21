@@ -8,6 +8,8 @@ import yaml
 from pydantic import BaseModel, Field
 
 from . import config
+from .secrets import log
+from .store import _clean
 from .summarize import BETAS, SYSTEM, MethodRef, SummaryError
 
 NOTE_SECTIONS = ["쉬운 설명", "교육 연구에서는", "읽을 때 주의할 점"]
@@ -42,9 +44,13 @@ def write_note(root: Path, nid: str, name: str, one_line: str, aliases: list[str
 
 
 def read_note(path: Path) -> dict:
-    text = Path(path).read_text(encoding="utf-8")
+    text = _clean(Path(path).read_text(encoding="utf-8"))
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        raise ValueError(f"머리말이 없는 노트 파일: {path}")
     meta = yaml.safe_load(m.group(1)) or {}
+    if not isinstance(meta, dict) or "id" not in meta or "name" not in meta:
+        raise ValueError(f"id·name이 없는 노트 파일: {path}")
     body, cur, buf = {}, None, []
     for line in m.group(2).split("\n") + ["## _end"]:
         h = re.match(r"^## (.+)$", line)
@@ -60,7 +66,13 @@ def read_note(path: Path) -> dict:
 
 def load_notes(root: Path) -> list[dict]:
     d = Path(root) / "notes"
-    return [read_note(f) for f in sorted(d.glob("*.md"))] if d.exists() else []
+    out = []
+    for f in sorted(d.glob("*.md")) if d.exists() else []:
+        try:
+            out.append(read_note(f))
+        except Exception as e:
+            log(f"[노트 파일] {f.name} 건너뜀: {type(e).__name__}: {e}")
+    return out
 
 
 def _write_body(m: MethodRef, client) -> NoteBody:
