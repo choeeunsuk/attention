@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/R7wf+DzSde97yMuflNmpKIe8TVQ</id>
+  <title>arXiv Query: search_query=all:"LLM agents"&amp;id_list=&amp;start=0&amp;max_results=2</title>
+  <updated>2026-12-21T15:07:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22LLM+agents%22&amp;start=0&amp;max_results=2&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>2</opensearch:itemsPerPage>
+  <opensearch:totalResults>6617</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.31328v1</id>
+    <title>SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions</title>
+    <updated>2026-12-18T18:47:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.31328v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.31328v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Online reinforcement learning (RL) has driven progress in large language model (LLM) agents, but building and running RL environments that faithfully simulate real-world workflows has become a bottleneck. We propose SOLO, a framework for on-policy RL from recorded interactions (i.e., offline trajectories) without building or simulating such environments. Our key idea is to turn offline trajectories into self-supervised tasks that train agents to reason about how actions play out in the environment. Specifically, we replace random actions or observations with plausible alternatives and reward the policy for identifying them in a single response. Across agent benchmarks, SOLO outperforms behavior cloning and world modeling baselines and provides an effective initialization for online RL. More importantly, SOLO achieves large gains on tasks harder than those seen in training and transfers to a new task in the same environment, where behavior cloning collapses, suggesting that learning to reason about environment dynamics helps agents generalize beyond their training data. Finally, being on-policy, SOLO avoids the forgetting of behavior cloning when learning new domains sequentially.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-18T18:47:47Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Ethan Mendes</name>
+    </author>
+    <author>
+      <name>Syrine Belakaria</name>
+    </author>
+    <author>
+      <name>Alan Ritter</name>
+    </author>
+    <author>
+      <name>Jennifer Neville</name>
+    </author>
+    <author>
+      <name>Jihoon Tack</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.31206v1</id>
+    <title>LLM as a Privacy Agent: Investigating Interdependent Privacy Decisions</title>
+    <updated>2026-12-18T17:39:25Z</updated>
+    <link href="https://arxiv.org/abs/2612.31206v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.31206v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) are increasingly being considered to be used as privacy agents, making data-sharing decisions on behalf of their owners. However, in many cases, data subjects may include other people in addition to the owner. This gives rise to interdependent privacy (IDP), a condition in which an individual's privacy is affected not only by their own decisions but also by the data-sharing behaviors of others. As LLMs increasingly make privacy decisions, it is crucial to understand if their privacy assessments vary when the data subject is their owner versus other people, and what contextual factors may explain such variations. In this work, we investigate whether LLMs make different privacy decisions for IDP and non-IDP scenarios, how contextual factors influence these decisions, and whether persona prompting can align LLM agents' decisions with their principals' preferences. We developed 1620 vignettes depicting real world data-sharing scenarios, with matched pairs for IDP and non-IDP conditions, and by systematically varying contextual factors. On this set, we evaluated four open-weight, instruction-tuned LLMs; experimental conditions included the baseline and four personas representing different attitudes towards others privacy. We find that LLMs are generally privacy conservative, and they exhibit nuanced understanding of contextual factors as demonstrated by comprehensive analysis of how those factors and their interactions affect LLM decisions. These findings shed light on LLMs decision-making process, and how to change that through personas to match the privacy preferences of their users.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-18T17:39:25Z</published>
+    <arxiv:comment>19 pages, 6 tables, 5 figures, under review</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Wesley H. Kwan</name>
+    </author>
+    <author>
+      <name>Fabiha Neaz</name>
+    </author>
+    <author>
+      <name>Dev Mayank Thakkar</name>
+    </author>
+    <author>
+      <name>Rakibul Hasan</name>
+    </author>
+  </entry>
+</feed>

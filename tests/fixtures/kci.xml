@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MetaData>
+  <outputData>
+    <result><total>2</total></result>
+    <record>
+      <journalInfo><journal-name>정보교육학회논문지</journal-name><pub-year>2025</pub-year><pub-mon>03</pub-mon></journalInfo>
+      <articleInfo article-id="ART003100001">
+        <article-categories>교육학</article-categories>
+        <title-group><article-title lang="original">생성형 AI를 활용한 중학교 정보 수업의 효과</article-title><article-title lang="english">Effects of Generative AI in Middle School Informatics</article-title></title-group>
+        <author-group><author>김가람(한국대학교)</author><author>이나래(한빛중학교)</author></author-group>
+        <abstract-group><abstract lang="english">This study examines generative AI in class.</abstract><abstract lang="original">이 연구는 중학생 60명을 대상으로 생성형 AI 활용 수업의 효과를 살폈다.</abstract></abstract-group>
+      </articleInfo>
+    </record>
+    <record>
+      <journalInfo><journal-name>컴퓨터교육학회 논문지</journal-name><pub-year>2019</pub-year></journalInfo>
+      <articleInfo article-id="ART002000002">
+        <title-group><article-title lang="original">오래된 연구</article-title></title-group>
+        <author-group><author>박다온(대학)</author></author-group>
+        <abstract-group><abstract lang="original">오래된 연구의 초록이다.</abstract></abstract-group>
+      </articleInfo>
+    </record>
+  </outputData>
+</MetaData>
