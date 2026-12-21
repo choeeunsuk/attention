@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>어텐션</title>
+  <meta name="description" content="매주 논문 두 편을 읽고 한국어로 요약해 쌓는 세컨브레인. 생성형 AI 교육, 바이브코딩, 정보교육, LLM 작동 원리.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="top">
+    <div class="wrap top-grid">
+      <div class="brand">
+        <h1>어텐션</h1>
+        <p class="lede">무엇에 주의를 기울일지는 모델에게도, 배우는 사람에게도 중요해요.<br>
+          어텐이 매주 논문 두 편을 읽고 여기에 쌓아요.</p>
+      </div>
+      <figure class="heat" aria-labelledby="heat-cap">
+        <div id="heat" class="heat-grid" role="img" aria-label="최근 주별로 축마다 읽은 논문 수"></div>
+        <figcaption id="heat-cap">최근 12주, 축마다 읽은 논문 수</figcaption>
+      </figure>
+    </div>
+    <nav class="wrap tabs" role="tablist" aria-label="보기">
+      <button role="tab" id="tab-papers" aria-controls="view-papers" aria-selected="true" data-view="papers">읽은 논문</button>
+      <button role="tab" id="tab-graph" aria-controls="view-graph" aria-selected="false" data-view="graph">연결망</button>
+      <button role="tab" id="tab-notes" aria-controls="view-notes" aria-selected="false" data-view="notes">방법 노트</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="view-papers" class="view wrap" role="tabpanel" aria-labelledby="tab-papers">
+      <article class="week" id="week" hidden>
+        <h2 id="week-title">이번 주 어텐이 읽은 것</h2>
+        <ol id="week-lines"></ol>
+      </article>
+      <form class="filters" id="filters" role="search" onsubmit="return false">
+        <label class="search"><span class="sr">찾기</span>
+          <input id="q" type="search" placeholder="제목, 저자, 개념, 내용으로 찾기" autocomplete="off"></label>
+        <div class="axis-chips" id="axis-chips" role="group" aria-label="축으로 거르기"></div>
+        <div class="selects">
+          <label>연도 <select id="f-year"><option value="">전체</option></select></label>
+          <label>읽은 범위 <select id="f-scope"><option value="">전체</option><option>원문</option><option>일부 원문</option><option>초록만</option></select></label>
+          <label>구분 <select id="f-kind"><option value="">전체</option><option>최신</option><option>본류</option></select></label>
+          <label>정렬 <select id="f-sort">
+            <option value="read">최근에 읽은 순</option><option value="year">출판 연도 최신순</option><option value="title">제목순</option>
+          </select></label>
+        </div>
+      </form>
+      <p class="status" id="status" role="status">불러오는 중이에요.</p>
+      <ul class="papers" id="papers"></ul>
+    </section>
+
+    <section id="view-graph" class="view wrap" role="tabpanel" aria-labelledby="tab-graph" hidden>
+      <div class="graph-shell">
+        <div class="graph-stage">
+          <div class="graph-tools">
+            <label class="search"><span class="sr">연결망에서 찾기</span>
+              <input id="g-q" type="search" placeholder="논문이나 개념 찾기" list="g-list" autocomplete="off"></label>
+            <datalist id="g-list"></datalist>
+            <div class="zoom" role="group" aria-label="확대와 축소">
+              <button type="button" id="z-in" aria-label="확대">+</button>
+              <button type="button" id="z-out" aria-label="축소">−</button>
+              <button type="button" id="z-fit">전체 보기</button>
+            </div>
+          </div>
+          <svg id="graph" role="img" aria-label="논문, 개념, 축을 이은 연결망. 같은 내용을 옆 목록에서 글로 볼 수 있어요."></svg>
+          <p class="legend" id="legend"></p>
+        </div>
+        <aside class="graph-side" id="g-side" aria-live="polite">
+          <p class="muted">점을 누르면 여기에 설명이 나와요. 두 편 이상에 나온 개념만 점으로 보여요.</p>
+        </aside>
+      </div>
+      <details class="graph-text">
+        <summary>연결망을 글로 보기</summary>
+        <div id="graph-text"></div>
+      </details>
+    </section>
+
+    <section id="view-notes" class="view wrap" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <div class="notes-shell">
+        <aside class="notes-side">
+          <p class="muted">논문에 나온 연구방법과 AI 기법을 처음 보는 사람도 따라오게 풀어 쓴 노트예요. 요약 속 밑줄 친 용어를 누르면 이리로 와요.</p>
+          <label class="search"><span class="sr">노트 찾기</span>
+            <input id="n-q" type="search" placeholder="예: t검정, 어텐션" autocomplete="off"></label>
+          <ul class="note-index" id="note-index"></ul>
+        </aside>
+        <article class="note" id="note"><p class="muted">왼쪽에서 노트를 골라 주세요.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <div class="d-inner">
+      <button class="close" type="button" data-close aria-label="닫기">×</button>
+      <div id="d-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="wrap foot">
+    <p>요약은 어텐(Claude)이 원문 또는 초록을 읽고 쓴 것이고, 요약 속 숫자는 원문과 기계로 대조했어요. 원문 확인은 각 논문의 원문 링크로 해 주세요.</p>
+    <p id="updated"></p>
+  </footer>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/list.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/notes.js"></script>
+</body>
+</html>
