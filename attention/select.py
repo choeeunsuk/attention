@@ -82,4 +82,4 @@ def pick(axis_key: str, existing: list[Paper], *, kci_key: str | None, rng: rand
                 if len(out) > before:
                     out.insert(1, out.pop())   # 고전은 두 번째 자리에(첫 후보가 실패하면 시도)
                     break
-    return out[: config.CANDIDATES_PER_AXIS]
+    return out[: config.RANK_POOL]

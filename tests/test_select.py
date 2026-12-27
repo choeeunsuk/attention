@@ -12,7 +12,7 @@ def cand(title, year=2024, doi=None, arxiv_id=None, pdf=None, preprint=False, so
 
 
 def patch_sources(monkeypatch, oa=(), ax=(), kc=(), kci_error=False, classics=()):
-    monkeypatch.setattr(select.openalex, "search", lambda q, y, limit=25: list(oa))
+    monkeypatch.setattr(select.openalex, "search", lambda q, y, limit=25, lang=None: list(oa) if lang is None else [])
     monkeypatch.setattr(select.arxiv, "search", lambda q, y, limit=25: list(ax))
 
     def k(key, q, y, limit=25):

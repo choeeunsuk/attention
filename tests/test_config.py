@@ -29,3 +29,12 @@ def test_axis_content_minimums():
 def test_defaults():
     assert config.MODEL == "claude-opus-5-5"
     assert (config.MAX_PAGES, config.PER_WEEK) == (12, 2)
+
+
+def test_queries_point_at_teacher_interest():
+    from attention import config
+    q1 = " ".join(config.AXES["1"].queries_en).lower()
+    assert "secondary" in q1 or "middle school" in q1 or "k-12" in q1
+    assert any("agent" in q for q in config.AXES["4"].queries_en)
+    assert "바이브 코딩" in config.AXES["2"].queries_ko
+    assert config.RANK_POOL > config.CANDIDATES_PER_AXIS

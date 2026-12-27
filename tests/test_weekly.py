@@ -20,6 +20,7 @@ def setup(monkeypatch, tmp_path, cands, fail_titles=(), err_msg="boom"):
         return fake_summary()
     monkeypatch.setattr(weekly, "summarize", summ)
     monkeypatch.setattr(weekly, "ensure_notes", lambda root, methods, pid, client=None: [m.id for m in methods])
+    monkeypatch.setattr(weekly, "rank", lambda cands, axis, client=None: cands)
     monkeypatch.setattr(weekly, "week_lines", lambda papers, client=None: ["한 줄", "두 줄", "세 줄"])
 
 
@@ -82,3 +83,10 @@ def test_weekly_note_failure_keeps_paper(monkeypatch, tmp_path):
     papers = load_all(tmp_path)
     week = yaml.safe_load((tmp_path / "week.yml").read_text(encoding="utf-8"))
     assert [p.title for p in papers] == ["A1"] and week["paper_ids"] == [papers[0].id]
+
+
+def test_weekly_tries_candidates_in_ranked_order(monkeypatch, tmp_path):
+    setup(monkeypatch, tmp_path, [c("First", "1"), c("Second", "1")])
+    monkeypatch.setattr(weekly, "rank", lambda cands, axis, client=None: list(reversed(cands)))
+    assert weekly.main(["--axes", "1", "--count", "1", "--force"]) == 0
+    assert [p.title for p in load_all(tmp_path)] == ["Second"]

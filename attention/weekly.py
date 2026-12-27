@@ -15,6 +15,7 @@ from pydantic import BaseModel
 
 from . import config
 from .build import build
+from .rank import rank
 from .fetch import get_fulltext
 from .notes import ensure_notes, load_concepts, slug, update_concepts
 from .secrets import log
@@ -103,7 +104,10 @@ def main(argv: list[str] | None = None) -> int:
     for axis_key in axes:
         want = min(per_axis, a.count - len(done))
         got = 0
-        for c in pick(axis_key, existing, kci_key=kci_key, rng=rng)[: config.CANDIDATES_PER_AXIS]:
+        cands = pick(axis_key, existing, kci_key=kci_key, rng=rng)
+        if client is not None:
+            cands = rank(cands, axis_key, client=client)
+        for c in cands[: config.CANDIDATES_PER_AXIS]:
             if got >= want:
                 break
             log(f"[{axis_key}] 시도: {c.title} ({c.year}, {c.source})")
