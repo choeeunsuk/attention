@@ -76,3 +76,12 @@ def test_kci_bad_key_message_hides_key(monkeypatch):
     with pytest.raises(kci.KciError) as e:
         kci.search("secret-key-123", "x", 2020)
     assert "secret-key-123" not in str(e.value)
+
+
+def test_openalex_korean_search_adds_language_filter(monkeypatch):
+    calls = []
+    monkeypatch.setattr(openalex.requests, "get", fake_get("openalex.json", calls))
+    openalex.search("컴퓨팅 사고력", 2020, lang="ko")
+    assert "language:ko" in calls[0]["params"]["filter"]
+    openalex.search("ChatGPT", 2023)
+    assert "language" not in calls[1]["params"]["filter"]

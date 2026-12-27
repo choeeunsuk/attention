@@ -47,9 +47,12 @@ def _to_candidate(r: dict) -> Candidate | None:
         is_preprint=preprint, source="openalex")
 
 
-def search(query: str, year_from: int, limit: int = 25) -> list[Candidate]:
-    params = _params({"search": query, "per_page": limit, "select": SELECT,
-                      "filter": f"from_publication_date:{year_from}-01-01,has_abstract:true"})
+def search(query: str, year_from: int, limit: int = 25, lang: str | None = None) -> list[Candidate]:
+    """lang="ko"면 한국어 논문만 찾는다(국내 학술지 논문이 많이 들어 있다)."""
+    flt = f"from_publication_date:{year_from}-01-01,has_abstract:true"
+    if lang:
+        flt += f",language:{lang}"
+    params = _params({"search": query, "per_page": limit, "select": SELECT, "filter": flt})
     r = requests.get(URL, params=params, headers=UA, timeout=30)
     r.raise_for_status()
     out = [_to_candidate(x) for x in r.json().get("results", [])]

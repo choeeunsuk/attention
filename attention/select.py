@@ -24,6 +24,8 @@ def cand_id(c: Candidate) -> str:
 def _gather(axis: config.Axis, kci_key: str | None) -> list[Candidate]:
     found: list[Candidate] = []
     jobs = [("openalex", q, lambda q: openalex.search(q, axis.year_from)) for q in axis.queries_en]
+    # 국내 논문: KCI가 해외 서버(Actions)에서 막혀도 OpenAlex 한국어 검색으로 찾는다
+    jobs += [("openalex-ko", q, lambda q: openalex.search(q, axis.year_from, lang="ko")) for q in axis.queries_ko]
     if axis.allow_preprint:
         jobs += [("arxiv", q, lambda q: arxiv.search(q, axis.year_from)) for q in axis.queries_en[:2]]
     if kci_key:

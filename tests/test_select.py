@@ -66,3 +66,13 @@ def test_pick_mixes_classic_only_when_axis_has_none(monkeypatch):
     have_classic = [sample(id="doi-10-9-9", axis="3", kind="본류", title="Old classic")]
     got2 = [c.title for c in select.pick("3", have_classic, kci_key=None, rng=random.Random(0))]
     assert "Computational thinking" not in got2
+
+
+def test_gather_searches_openalex_in_korean_without_kci(monkeypatch):
+    from attention import config, select
+    seen = []
+    monkeypatch.setattr(select.openalex, "search", lambda q, y, lang=None: seen.append((q, lang)) or [])
+    monkeypatch.setattr(select.arxiv, "search", lambda q, y: [])
+    select._gather(config.AXES["3"], kci_key=None)
+    assert ("컴퓨팅 사고력", "ko") in seen
+    assert all(lang is None for q, lang in seen if q in config.AXES["3"].queries_en)
