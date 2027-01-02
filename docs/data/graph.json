@@ -25,6 +25,18 @@
    "axis": "4"
   },
   {
+   "id": "title-using-learning-analytics-to-support-secondary-school-students-writing-with-gener",
+   "label": "Using Learning Analytics to Support Secondary School Students' Writing with Generative AI",
+   "type": "paper",
+   "axis": "1"
+  },
+  {
+   "id": "doi-10-1002-widm-70111",
+   "label": "Exploring Large Language Model‐Based Intelligent Agents: Definitions, Methods, and Prospects",
+   "type": "paper",
+   "axis": "4"
+  },
+  {
    "id": "doi-10-48550-arxiv-2506-08691",
    "label": "VReST: Enhancing Reasoning in Large Vision-Language Models through Tree Search and Self-Reward Mechanism",
    "type": "paper",
@@ -52,6 +64,36 @@
    "id": "c-생성형 AI",
    "label": "생성형 AI",
    "type": "concept",
+   "papers": 3
+  },
+  {
+   "id": "c-학습 분석",
+   "label": "학습 분석",
+   "type": "concept",
+   "papers": 2
+  },
+  {
+   "id": "c-자기조절학습",
+   "label": "자기조절학습",
+   "type": "concept",
+   "papers": 2
+  },
+  {
+   "id": "c-AI 윤리",
+   "label": "AI 윤리",
+   "type": "concept",
+   "papers": 2
+  },
+  {
+   "id": "c-사고의 사슬",
+   "label": "사고의 사슬",
+   "type": "concept",
+   "papers": 2
+  },
+  {
+   "id": "c-몬테카를로 트리 탐색",
+   "label": "몬테카를로 트리 탐색",
+   "type": "concept",
    "papers": 2
   },
   {
@@ -75,9 +117,59 @@
  ],
  "links": [
   {
+   "source": "title-using-learning-analytics-to-support-secondary-school-students-writing-with-gener",
+   "target": "axis-1",
+   "type": "axis"
+  },
+  {
+   "source": "title-using-learning-analytics-to-support-secondary-school-students-writing-with-gener",
+   "target": "c-생성형 AI",
+   "type": "concept"
+  },
+  {
+   "source": "title-using-learning-analytics-to-support-secondary-school-students-writing-with-gener",
+   "target": "c-학습 분석",
+   "type": "concept"
+  },
+  {
+   "source": "title-using-learning-analytics-to-support-secondary-school-students-writing-with-gener",
+   "target": "c-자기조절학습",
+   "type": "concept"
+  },
+  {
+   "source": "title-using-learning-analytics-to-support-secondary-school-students-writing-with-gener",
+   "target": "c-AI 윤리",
+   "type": "concept"
+  },
+  {
+   "source": "doi-10-1002-widm-70111",
+   "target": "axis-4",
+   "type": "axis"
+  },
+  {
+   "source": "doi-10-1002-widm-70111",
+   "target": "c-사고의 사슬",
+   "type": "concept"
+  },
+  {
+   "source": "doi-10-1002-widm-70111",
+   "target": "c-몬테카를로 트리 탐색",
+   "type": "concept"
+  },
+  {
    "source": "doi-10-48550-arxiv-2506-08691",
    "target": "axis-4",
    "type": "axis"
+  },
+  {
+   "source": "doi-10-48550-arxiv-2506-08691",
+   "target": "c-사고의 사슬",
+   "type": "concept"
+  },
+  {
+   "source": "doi-10-48550-arxiv-2506-08691",
+   "target": "c-몬테카를로 트리 탐색",
+   "type": "concept"
   },
   {
    "source": "doi-10-46827-ejes-v11i10-5549",
@@ -97,6 +189,11 @@
   {
    "source": "doi-10-46827-ejes-v11i10-5549",
    "target": "c-개별화 학습",
+   "type": "concept"
+  },
+  {
+   "source": "doi-10-46827-ejes-v11i10-5549",
+   "target": "c-AI 윤리",
    "type": "concept"
   },
   {
@@ -126,7 +223,17 @@
   },
   {
    "source": "doi-10-1002-jcal-70206",
+   "target": "c-자기조절학습",
+   "type": "concept"
+  },
+  {
+   "source": "doi-10-1002-jcal-70206",
    "target": "c-개별화 학습",
+   "type": "concept"
+  },
+  {
+   "source": "doi-10-1002-jcal-70206",
+   "target": "c-학습 분석",
    "type": "concept"
   },
   {
